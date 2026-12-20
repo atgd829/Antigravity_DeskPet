@@ -7,6 +7,6 @@ ditto -x -k dist/ChickDeskPet-macOS.zip "$tmp"
 app="$tmp/蓝帽小鸡.app"
 binary="$app/Contents/MacOS/ChickDeskPet"
 codesign --verify --strict --all-architectures --verbose=2 "$app"
-lipo -verify_arch arm64 x86_64 "$binary"
+lipo "$binary" -verify_arch arm64 x86_64
 test -x "$binary"
 "$binary" --smoke-test

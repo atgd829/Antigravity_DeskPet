@@ -18,7 +18,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: bash macos/build.sh
@@ -28,7 +28,7 @@ jobs:
           bash macos/test.sh
           cd dist
           shasum -a 256 ChickDeskPet-macOS.zip > ChickDeskPet-macOS.zip.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ChickDeskPet
           path: dist/ChickDeskPet-macOS.zip*
@@ -39,10 +39,10 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: ChickDeskPet
           path: dist
@@ -59,7 +59,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: ChickDeskPet
           path: dist

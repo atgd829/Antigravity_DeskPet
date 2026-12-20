@@ -22,7 +22,7 @@ for arch in x86_64 arm64; do
         -module-name ChickDeskPet "$macos_dir"/*.swift -o "$build/$arch"
 done
 xcrun lipo -create "$build/x86_64" "$build/arm64" -output "$executable"
-xcrun lipo -verify_arch x86_64 arm64 "$executable"
+xcrun lipo "$executable" -verify_arch x86_64 arm64
 
 iconset="$build/ChickDeskPet.iconset"
 mkdir "$iconset"
