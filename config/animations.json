@@ -1,0 +1,79 @@
+{
+  "character_name": "蓝帽小鸡",
+  "frame_size": [184, 184],
+  "baseline_offset": 12,
+  "states": {
+    "idle": {
+      "frame_dir": "frames/idle",
+      "fps": 6,
+      "loop": true,
+      "min_loops": 2,
+      "max_loops": 4,
+      "speed_x": 0,
+      "weight": 30
+    },
+    "running_left": {
+      "frame_dir": "frames/running_left",
+      "fps": 9,
+      "loop": true,
+      "min_loops": 2,
+      "max_loops": 5,
+      "speed_x": -110,
+      "weight": 22
+    },
+    "running_right": {
+      "frame_dir": "frames/running_right",
+      "fps": 9,
+      "loop": true,
+      "min_loops": 2,
+      "max_loops": 5,
+      "speed_x": 110,
+      "weight": 22
+    },
+    "working": {
+      "frame_dir": "frames/working",
+      "fps": 7,
+      "loop": true,
+      "min_loops": 2,
+      "max_loops": 4,
+      "speed_x": 0,
+      "weight": 10
+    },
+    "waiting": {
+      "frame_dir": "frames/waiting",
+      "fps": 7,
+      "loop": true,
+      "min_loops": 1,
+      "max_loops": 2,
+      "speed_x": 0,
+      "weight": 6
+    },
+    "failed": {
+      "frame_dir": "frames/failed",
+      "fps": 7,
+      "loop": false,
+      "min_loops": 1,
+      "max_loops": 1,
+      "speed_x": 0,
+      "weight": 0
+    },
+    "idle_random_1": {
+      "frame_dir": "frames/idle_random_1",
+      "fps": 6,
+      "loop": false,
+      "min_loops": 1,
+      "max_loops": 1,
+      "speed_x": 0,
+      "weight": 12
+    },
+    "idle_random_2": {
+      "frame_dir": "frames/idle_random_2",
+      "fps": 6,
+      "loop": false,
+      "min_loops": 1,
+      "max_loops": 1,
+      "speed_x": 0,
+      "weight": 12
+    }
+  }
+}

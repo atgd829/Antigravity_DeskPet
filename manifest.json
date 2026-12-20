@@ -1,0 +1,80 @@
+{
+  "idle": [
+    "frames\\idle\\frame_01.png",
+    "frames\\idle\\frame_02.png",
+    "frames\\idle\\frame_03.png",
+    "frames\\idle\\frame_04.png",
+    "frames\\idle\\frame_05.png",
+    "frames\\idle\\frame_06.png",
+    "frames\\idle\\frame_07.png",
+    "frames\\idle\\frame_08.png"
+  ],
+  "running_left": [
+    "frames\\running_left\\frame_01.png",
+    "frames\\running_left\\frame_02.png",
+    "frames\\running_left\\frame_03.png",
+    "frames\\running_left\\frame_04.png",
+    "frames\\running_left\\frame_05.png",
+    "frames\\running_left\\frame_06.png",
+    "frames\\running_left\\frame_07.png",
+    "frames\\running_left\\frame_08.png"
+  ],
+  "running_right": [
+    "frames\\running_right\\frame_01.png",
+    "frames\\running_right\\frame_02.png",
+    "frames\\running_right\\frame_03.png",
+    "frames\\running_right\\frame_04.png",
+    "frames\\running_right\\frame_05.png",
+    "frames\\running_right\\frame_06.png",
+    "frames\\running_right\\frame_07.png",
+    "frames\\running_right\\frame_08.png"
+  ],
+  "working": [
+    "frames\\working\\frame_01.png",
+    "frames\\working\\frame_02.png",
+    "frames\\working\\frame_03.png",
+    "frames\\working\\frame_04.png",
+    "frames\\working\\frame_05.png",
+    "frames\\working\\frame_06.png",
+    "frames\\working\\frame_07.png"
+  ],
+  "waiting": [
+    "frames\\waiting\\frame_01.png",
+    "frames\\waiting\\frame_02.png",
+    "frames\\waiting\\frame_03.png",
+    "frames\\waiting\\frame_04.png",
+    "frames\\waiting\\frame_05.png",
+    "frames\\waiting\\frame_06.png",
+    "frames\\waiting\\frame_07.png",
+    "frames\\waiting\\frame_08.png"
+  ],
+  "failed": [
+    "frames\\failed\\frame_01.png",
+    "frames\\failed\\frame_02.png",
+    "frames\\failed\\frame_03.png",
+    "frames\\failed\\frame_04.png",
+    "frames\\failed\\frame_05.png",
+    "frames\\failed\\frame_06.png",
+    "frames\\failed\\frame_07.png",
+    "frames\\failed\\frame_08.png"
+  ],
+  "idle_random_1": [
+    "frames\\idle_random_1\\frame_01.png",
+    "frames\\idle_random_1\\frame_02.png",
+    "frames\\idle_random_1\\frame_03.png",
+    "frames\\idle_random_1\\frame_04.png",
+    "frames\\idle_random_1\\frame_05.png",
+    "frames\\idle_random_1\\frame_06.png",
+    "frames\\idle_random_1\\frame_07.png",
+    "frames\\idle_random_1\\frame_08.png"
+  ],
+  "idle_random_2": [
+    "frames\\idle_random_2\\frame_01.png",
+    "frames\\idle_random_2\\frame_02.png",
+    "frames\\idle_random_2\\frame_03.png",
+    "frames\\idle_random_2\\frame_04.png",
+    "frames\\idle_random_2\\frame_05.png",
+    "frames\\idle_random_2\\frame_06.png",
+    "frames\\idle_random_2\\frame_07.png"
+  ]
+}
