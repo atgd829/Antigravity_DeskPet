@@ -4,3 +4,5 @@ __pycache__/
 config/user_settings.json
 .DS_Store
 Thumbs.db
+dist/
+*.xcuserstate

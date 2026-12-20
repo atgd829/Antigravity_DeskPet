@@ -1,0 +1,82 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'macos/**'
+      - 'config/animations.json'
+      - 'frames/**'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash macos/build.sh
+      - name: Test packaged app on Apple silicon
+        run: |
+          test "$(uname -m)" = arm64
+          bash macos/test.sh
+          cd dist
+          shasum -a 256 ChickDeskPet-macOS.zip > ChickDeskPet-macOS.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChickDeskPet
+          path: dist/ChickDeskPet-macOS.zip*
+          if-no-files-found: error
+
+  intel:
+    needs: build
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ChickDeskPet
+          path: dist
+      - name: Test the same archive on Intel
+        run: |
+          test "$(uname -m)" = x86_64
+          (cd dist && shasum -a 256 -c ChickDeskPet-macOS.zip.sha256)
+          bash macos/test.sh
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: intel
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ChickDeskPet
+          path: dist
+      - name: Publish verified ZIP and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check ChickDeskPet-macOS.zip.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "蓝帽小鸡 · macOS $GITHUB_REF_NAME" \
+            ChickDeskPet-macOS.zip ChickDeskPet-macOS.zip.sha256 --notes-file - <<'NOTES'
+          **下载下方的 ChickDeskPet-macOS.zip**，适用于 macOS 12 及以上的 Apple 芯片和 Intel Mac。解压后把「蓝帽小鸡.app」拖进「应用程序」并双击。无需安装 Python。
+
+          拖动小鸡可以抛起它，双击互动。右键或点菜单栏的小鸡可以切换动作、调整大小、关闭鼠标穿透和退出。
+
+          应用采用本地签名（ad hoc），未经 Apple 开发者 ID 签名或公证。若系统无法验证开发者，请先确认下载来源和完整性，再参考 [Apple 的说明](https://support.apple.com/zh-cn/102445)。
+
+          Windows 用户请按 [项目说明](https://github.com/atgd829/Antigravity_DeskPet#readme) 运行源码。
+          NOTES
